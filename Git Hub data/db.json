@@ -1,0 +1,644 @@
+{
+    "user": {
+        "name": "Nancy Parker",
+        "role": "Primary User",
+        "avatar": "https://i.pravatar.cc/150?u=a042581f4e29026704d",
+        "email": "nancyp123@gmail.com",
+        "phone": "+1 988 81987",
+        "location": "USA",
+        "bio": "Tech enthusiast & productivity optimizer",
+        "birthday": "2006-07-19"
+    },
+    "rawEmails": [
+        {
+            "id": "e1",
+            "from": "Property Management <admin@luxurylofts.com>",
+            "subject": "Action Required: 2026 Lease Renewal Options",
+            "body": "Hi Alex, Your current lease expires in 60 days. Attached is the 2026 renewal agreement. Please sign by Friday to secure the current rate. If not signed, it will default to month-to-month at a 15% premium.",
+            "date": "2026-04-17T12:00:00.000Z",
+            "read": false,
+            "attachments": [
+                "2026_Lease_Agreement.pdf"
+            ]
+        },
+        {
+            "id": "e2",
+            "from": "Netflix <billing@netflix.com>",
+            "subject": "Update to your subscription price",
+            "body": "We're updating our prices to bring you more great entertainment. Your monthly Premium plan will increase from $19.99 to $22.99 starting on your next billing date, October 24.",
+            "date": "2026-04-16T12:00:00.000Z",
+            "read": true,
+            "attachments": []
+        },
+        {
+            "id": "e3",
+            "from": "Sarah Jenkins <sarah.j@example.com>",
+            "subject": "Wedding RSVP Reminder!",
+            "body": "Hey everyone! Just a quick reminder that RSVPs for the wedding are due by Oct 12th. Please fill out the form on our website.",
+            "date": "2026-04-15T12:00:00.000Z",
+            "read": true,
+            "attachments": []
+        },
+        {
+            "id": "e4",
+            "from": "John Davis <jdavis@company.com>",
+            "subject": "Re: Q3 Marketing Budget",
+            "body": "Attached the revised numbers for Q3 marketing. Let's discuss in the planning meeting today. We need to finalize the vendor selection for the campaign.",
+            "date": "2026-04-16T18:00:00.000Z",
+            "read": true,
+            "attachments": [
+                "Q3_Budget_v2.xlsx"
+            ]
+        }
+    ],
+    "rawCalendar": [
+        {
+            "id": "c1",
+            "title": "Q3 Planning Meeting",
+            "startTime": "2026-04-17T10:30:00.000Z",
+            "endTime": "2026-04-17T12:00:00.000Z",
+            "location": "Zoom",
+            "attendees": [
+                "jdavis@company.com",
+                "m.smith@company.com"
+            ]
+        },
+        {
+            "id": "c2",
+            "title": "Dentist Appointment",
+            "startTime": "2026-04-17T14:00:00.000Z",
+            "endTime": "2026-04-17T15:00:00.000Z",
+            "location": "Dr. Smith's Clinic, 123 Main St",
+            "attendees": []
+        }
+    ],
+    "rawTransactions": [
+        {
+            "id": "t1",
+            "date": "2026-10-01",
+            "merchant": "ConEd",
+            "category": "Utilities",
+            "amount": 145.2,
+            "type": "debit"
+        },
+        {
+            "id": "t2",
+            "date": "2026-10-02",
+            "merchant": "Whole Foods",
+            "category": "Food & Dining",
+            "amount": 185.5,
+            "type": "debit"
+        },
+        {
+            "id": "t3",
+            "date": "2026-10-03",
+            "merchant": "Netflix",
+            "category": "Subscriptions",
+            "amount": 19.99,
+            "type": "debit"
+        },
+        {
+            "id": "t4",
+            "date": "2026-10-05",
+            "merchant": "Equinox",
+            "category": "Subscriptions",
+            "amount": 230.0,
+            "type": "debit"
+        },
+        {
+            "id": "t5",
+            "date": "2026-10-08",
+            "merchant": "Amazon",
+            "category": "Shopping",
+            "amount": 45.99,
+            "type": "debit"
+        },
+        {
+            "id": "t6",
+            "date": "2026-10-09",
+            "merchant": "Uber",
+            "category": "Transport",
+            "amount": 24.5,
+            "type": "debit"
+        },
+        {
+            "id": "t7",
+            "date": "2026-10-11",
+            "merchant": "Sweetgreen",
+            "category": "Food & Dining",
+            "amount": 16.2,
+            "type": "debit"
+        },
+        {
+            "id": "t8",
+            "date": "2026-10-12",
+            "merchant": "Chase Direct Deposit",
+            "category": "Income",
+            "amount": 4500.0,
+            "type": "credit"
+        }
+    ],
+    "rawDocuments": [
+        {
+            "id": "d_new_e0c077a7",
+            "name": "Car_Insurance.pdf",
+            "tags": [
+                "Upload",
+                "Server"
+            ],
+            "dateAdded": "2026-04-17T12:00:00.000Z",
+            "dueDate": "2028-01-15",
+            "sizeBytes": 121412,
+            "requiresAction": false,
+            "url": "/api/uploads/323138992f154c06b1d9ef29c44233b7_Car_Insurance.pdf",
+            "type": "application/pdf"
+        },
+        {
+            "id": "d_new_a79aed76",
+            "name": "LIC.pdf",
+            "tags": [
+                "Upload",
+                "Server"
+            ],
+            "dateAdded": "2026-04-17T12:00:00.000Z",
+            "dueDate": "2027-11-30",
+            "sizeBytes": 58119,
+            "requiresAction": false,
+            "url": "/api/uploads/deb0ef3a35e846d8a5241c2c5f725c9d_LIC.pdf",
+            "type": "application/pdf"
+        },
+        {
+            "id": "d_new_35dc933b",
+            "name": "DL_Final.pdf",
+            "tags": [
+                "Upload",
+                "Server"
+            ],
+            "dateAdded": "2026-04-17T12:00:00.000Z",
+            "dueDate": "2028-03-22",
+            "sizeBytes": 49182,
+            "requiresAction": false,
+            "url": "/api/uploads/5b59297d4dc84fc48649b4fdda71fe74_DL_Final.pdf",
+            "type": "application/pdf"
+        }
+    ],
+    "financesSummary": {
+        "walletBalance": 2559.53,
+        "monthlyBurn": "$3,450.00",
+        "subscriptions": [
+            {
+                "id": "sub_1",
+                "icon": "film",
+                "name": "Netflix Premium",
+                "cycle": "Monthly",
+                "nextDate": "2026-10-24",
+                "cost": 22.99,
+                "status": "Active"
+            },
+            {
+                "id": "sub_2",
+                "icon": "music",
+                "name": "Spotify Duo",
+                "cycle": "Monthly",
+                "nextDate": "2026-10-18",
+                "cost": 14.99,
+                "status": "Active"
+            },
+            {
+                "id": "sub_3",
+                "icon": "dumbbell",
+                "name": "Equinox",
+                "cycle": "Monthly",
+                "nextDate": "2026-11-01",
+                "cost": 230.0,
+                "status": "Active"
+            },
+            {
+                "id": "sub_4",
+                "icon": "cloud",
+                "name": "Google One",
+                "cycle": "Yearly",
+                "nextDate": "2027-01-12",
+                "cost": 99.99,
+                "status": "Active"
+            }
+        ],
+        "upcomingBills": [
+            {
+                "id": "bill_water",
+                "icon": "droplets",
+                "name": "Water Bill",
+                "date": "2026-10-30",
+                "amount": 48.0,
+                "type": "Utilities"
+            },
+            {
+                "id": "bill_internet",
+                "icon": "wifi",
+                "name": "Broadband / Internet",
+                "date": "2026-10-20",
+                "amount": 59.99,
+                "type": "Internet"
+            },
+            {
+                "id": "bill_cc",
+                "icon": "credit-card",
+                "name": "Credit Card Payment",
+                "date": "2026-10-27",
+                "amount": 875.0,
+                "type": "Credit Card"
+            },
+            {
+                "id": "bill_5",
+                "icon": "video",
+                "name": "Prime Video",
+                "date": "2026-10-20",
+                "amount": 8.99,
+                "type": "Entertainment"
+            },
+            {
+                "id": "bill_6",
+                "icon": "coffee",
+                "name": "Zomato",
+                "date": "2026-10-15",
+                "amount": 25.5,
+                "type": "Food Delivery"
+            },
+            {
+                "id": "bill_7",
+                "icon": "coffee",
+                "name": "Swiggy",
+                "date": "2026-10-16",
+                "amount": 18.2,
+                "type": "Food Delivery"
+            }
+        ],
+        "chartData": {
+            "labels": [
+                "Housing",
+                "Food & Dining",
+                "Subscriptions",
+                "Utilities",
+                "Misc"
+            ],
+            "data": [
+                2100,
+                650,
+                367.97,
+                145.2,
+                186.83
+            ]
+        }
+    },
+    "systemLogs": [
+        "Scanning inbox for actionable items...",
+        "Cross-referencing calendar constraints...",
+        "Analyzing subscription usage data...",
+        "Categorizing newly downloaded documents...",
+        "System optimized. Awaiting commands."
+    ],
+    "transactionHistory": [
+        {
+            "id": "txn_09ca7066",
+            "date": "2026-04-18T07:50:29.163561",
+            "description": "PVR Cinemas",
+            "amount": 15,
+            "method": "wallet",
+            "type": "debit",
+            "status": "completed"
+        },
+        {
+            "id": "txn_57d0352d",
+            "date": "2026-04-18T07:41:50.199996",
+            "description": "Gym Membership",
+            "amount": 49.99,
+            "method": "wallet",
+            "type": "debit",
+            "status": "completed"
+        },
+        {
+            "id": "txn_c220d14b",
+            "date": "2026-04-18T06:51:45.356554",
+            "description": "PNG Gas Bill",
+            "amount": 65.8,
+            "method": "wallet",
+            "type": "debit",
+            "status": "completed"
+        },
+        {
+            "id": "txn_c0c114d8",
+            "date": "2026-04-18T05:40:29.116415",
+            "description": "Health Insurance",
+            "amount": 320,
+            "method": "wallet",
+            "type": "debit",
+            "status": "completed"
+        },
+        {
+            "id": "txn_71940287",
+            "date": "2026-04-18T05:38:14.511242",
+            "description": "Mobile Recharge",
+            "amount": 29.99,
+            "method": "wallet",
+            "type": "debit",
+            "status": "completed"
+        },
+        {
+            "id": "txn_c0001784",
+            "date": "2026-04-18T05:25:41.843212",
+            "description": "Electricity Bill",
+            "amount": 142.5,
+            "method": "wallet",
+            "type": "debit",
+            "status": "completed"
+        },
+        {
+            "id": "txn_3fdbeadb",
+            "date": "2026-04-18T05:21:53.877248",
+            "description": "Wallet Top-Up",
+            "amount": 1000,
+            "method": "bank",
+            "type": "credit",
+            "status": "completed"
+        },
+        {
+            "id": "txn_37667949",
+            "date": "2026-04-18T05:21:53.278432",
+            "description": "Wallet Top-Up",
+            "amount": 1000,
+            "method": "bank",
+            "type": "credit",
+            "status": "completed"
+        },
+        {
+            "id": "txn_97929c58",
+            "date": "2026-04-18T05:21:14.884146",
+            "description": "Spotify",
+            "amount": 14.99,
+            "method": "wallet",
+            "type": "debit",
+            "status": "completed"
+        },
+        {
+            "id": "txn_1f34d5e7",
+            "date": "2026-04-18T05:20:40.004250",
+            "description": "Chase Sapphire",
+            "amount": 1245.8,
+            "method": "wallet",
+            "type": "debit",
+            "status": "completed"
+        },
+        {
+            "id": "txn_5873de56",
+            "date": "2026-04-18T00:37:51.485439",
+            "description": "Apartment Rent",
+            "amount": 2400,
+            "method": "wallet",
+            "type": "debit",
+            "status": "completed"
+        },
+        {
+            "id": "txn_c1bc5db1",
+            "date": "2026-04-17T23:43:10.822781",
+            "description": "ConEd Electricity",
+            "amount": 156.4,
+            "method": "wallet",
+            "type": "debit",
+            "status": "completed"
+        }
+    ],
+    "calendarNotes": {},
+    "bankDetails": {
+        "bankName": "SMART BANK",
+        "accountHolder": "Nancy Wilson Parker",
+        "accountNumber": "XXXX XXXX 4587",
+        "ifscCode": "SMR34512456",
+        "accountType": "savings",
+        "branch": "New York street no 2"
+    },
+    "paymentPin": "1234",
+    "lifeCredits": {
+        "pointsHistory": [
+            {
+                "id": "lc_1776478829200",
+                "desc": "PVR Cinemas Payment (Early Bonus!)",
+                "points": 250,
+                "type": "earn",
+                "date": "2026-04-18T02:20:29.200Z",
+                "icon": "film"
+            },
+            {
+                "date": "2026-04-18T05:25:00Z",
+                "desc": "Electricity Bill Payment",
+                "icon": "zap",
+                "id": "lc_1",
+                "points": 150,
+                "type": "earn"
+            },
+            {
+                "date": "2026-04-18T05:21:53Z",
+                "desc": "Wallet Top-Up Bonus",
+                "icon": "wallet",
+                "id": "lc_7",
+                "points": 200,
+                "type": "earn"
+            },
+            {
+                "date": "2026-04-18T05:21:00Z",
+                "desc": "Spotify Bill Payment",
+                "icon": "music",
+                "id": "lc_4",
+                "points": 25,
+                "type": "earn"
+            },
+            {
+                "date": "2026-04-18T05:20:00Z",
+                "desc": "Chase Sapphire Payment",
+                "icon": "credit-card",
+                "id": "lc_3",
+                "points": 300,
+                "type": "earn"
+            },
+            {
+                "id": "lc_1776478805078",
+                "desc": "Redeemed: Movie Ticket",
+                "points": -400,
+                "type": "redeem",
+                "date": "2026-04-18T02:20:05.078Z",
+                "icon": "film"
+            },
+            {
+                "id": "lc_1776478310230",
+                "desc": "Gym Membership Payment (Early Bonus!)",
+                "points": 250,
+                "type": "earn",
+                "date": "2026-04-18T02:11:50.229Z",
+                "icon": "dumbbell"
+            },
+            {
+                "id": "lc_1776478293282",
+                "desc": "Redeemed: Streaming Credit",
+                "points": -500,
+                "type": "redeem",
+                "date": "2026-04-18T02:11:33.282Z",
+                "icon": "tv"
+            },
+            {
+                "date": "2026-04-18T01:22:09.301Z",
+                "desc": "Redeemed: Streaming Credit",
+                "icon": "tv",
+                "id": "lc_1776475329301",
+                "points": -500,
+                "type": "redeem"
+            },
+            {
+                "date": "2026-04-18T01:21:45.363Z",
+                "desc": "PNG Gas Bill Payment (Early Bonus!)",
+                "icon": "flame",
+                "id": "lc_1776475305363",
+                "points": 250,
+                "type": "earn"
+            },
+            {
+                "date": "2026-04-18T00:37:00Z",
+                "desc": "Apartment Rent Payment",
+                "icon": "home",
+                "id": "lc_5",
+                "points": 500,
+                "type": "earn"
+            },
+            {
+                "date": "2026-04-18T00:00:00Z",
+                "desc": "Daily Login Bonus",
+                "icon": "log-in",
+                "id": "lc_2",
+                "points": 50,
+                "type": "earn"
+            },
+            {
+                "date": "2026-04-17T23:47:00Z",
+                "desc": "PIN Security Setup",
+                "icon": "shield-check",
+                "id": "lc_12",
+                "points": 100,
+                "type": "earn"
+            },
+            {
+                "date": "2026-04-17T23:43:00Z",
+                "desc": "ConEd Bill Payment",
+                "icon": "zap",
+                "id": "lc_9",
+                "points": 100,
+                "type": "earn"
+            },
+            {
+                "date": "2026-04-17T18:36:00Z",
+                "desc": "Bank Details Setup",
+                "icon": "landmark",
+                "id": "lc_14",
+                "points": 200,
+                "type": "earn"
+            },
+            {
+                "date": "2026-04-17T12:00:00Z",
+                "desc": "Document Upload Bonus",
+                "icon": "upload",
+                "id": "lc_6",
+                "points": 75,
+                "type": "earn"
+            },
+            {
+                "date": "2026-04-17T10:00:00Z",
+                "desc": "Profile Setup Complete",
+                "icon": "user-check",
+                "id": "lc_8",
+                "points": 100,
+                "type": "earn"
+            },
+            {
+                "date": "2026-04-16T14:00:00Z",
+                "desc": "Redeemed: Coffee Voucher",
+                "icon": "coffee",
+                "id": "lc_10",
+                "points": -250,
+                "type": "redeem"
+            },
+            {
+                "date": "2026-04-16T08:00:00Z",
+                "desc": "Calendar Task Bonus",
+                "icon": "calendar-check",
+                "id": "lc_15",
+                "points": 100,
+                "type": "earn"
+            },
+            {
+                "date": "2026-04-15T00:00:00Z",
+                "desc": "7-Day Login Streak",
+                "icon": "flame",
+                "id": "lc_11",
+                "points": 500,
+                "type": "earn"
+            },
+            {
+                "date": "2026-04-14T18:00:00Z",
+                "desc": "Redeemed: Movie Ticket",
+                "icon": "film",
+                "id": "lc_13",
+                "points": -400,
+                "type": "redeem"
+            }
+        ],
+        "rewards": [
+            {
+                "category": "Food",
+                "cost": 250,
+                "desc": "Starbucks $5 gift card",
+                "icon": "coffee",
+                "id": "rw_1",
+                "name": "Coffee Voucher"
+            },
+            {
+                "category": "Entertainment",
+                "cost": 400,
+                "desc": "1x PVR/AMC standard ticket",
+                "icon": "film",
+                "id": "rw_2",
+                "name": "Movie Ticket"
+            },
+            {
+                "category": "Entertainment",
+                "cost": 500,
+                "desc": "$10 off any streaming sub",
+                "icon": "tv",
+                "id": "rw_3",
+                "name": "Streaming Credit"
+            },
+            {
+                "category": "Food",
+                "cost": 750,
+                "desc": "$15 Zomato/Swiggy credit",
+                "icon": "utensils",
+                "id": "rw_4",
+                "name": "Food Delivery"
+            },
+            {
+                "category": "Shopping",
+                "cost": 1200,
+                "desc": "$25 Amazon gift card",
+                "icon": "shopping-bag",
+                "id": "rw_5",
+                "name": "Shopping Voucher"
+            },
+            {
+                "category": "Bills",
+                "cost": 1500,
+                "desc": "10% off next utility bill",
+                "icon": "percent",
+                "id": "rw_6",
+                "name": "Bill Discount"
+            }
+        ],
+        "tier": "Silver",
+        "totalPoints": 2100
+    }
+}

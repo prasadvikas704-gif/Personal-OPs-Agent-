@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OS.Personal | Chief of Staff</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="background-mesh">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+    
+    <div class="app-container">
+        <!-- Sidebar -->
+        <nav class="sidebar">
+            <div class="brand">
+                <div class="brand-logo">
+                    <i data-lucide="cpu" class="brand-icon"></i>
+                </div>
+                <span class="brand-name">OS.Personal</span>
+            </div>
+            
+            <div class="nav-section">
+                <div class="nav-label">Core Systems</div>
+                <ul class="nav-links">
+                    <li class="nav-item active" data-view="briefing">
+                        <i data-lucide="layout-dashboard"></i>
+                        <span>Daily Briefing</span>
+                    </li>
+                    <li class="nav-item" data-view="calendar">
+                        <i data-lucide="calendar"></i>
+                        <span>Calendar</span>
+                    </li>
+                    <li class="nav-item" data-view="action-center">
+                        <i data-lucide="inbox"></i>
+                        <span>Life Credits</span>
+                        <span class="badge" id="action-badge">4</span>
+                    </li>
+                    <li class="nav-item" data-view="financial-map">
+                        <i data-lucide="wallet"></i>
+                        <span>Financial Map</span>
+                    </li>
+                    <li class="nav-item" data-view="documents">
+                        <i data-lucide="files"></i>
+                        <span>Document Vault</span>
+                    </li>
+                </ul>
+            </div>
+            
+            <div class="nav-section">
+                <div class="nav-label">Configuration</div>
+                <ul class="nav-links">
+                    <li class="nav-item" data-view="settings">
+                        <i data-lucide="settings-2"></i>
+                        <span>Settings</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="sidebar-footer">
+                <div class="ai-status">
+                    <div class="status-pulse"></div>
+                    <div class="status-details">
+                        <span class="status-title">System Active</span>
+                        <span class="status-log" id="monitor-text">Monitoring connected services...</span>
+                    </div>
+                </div>
+                <div class="user-profile" onclick="openProfileModal()" style="cursor: pointer;" title="Edit Profile">
+                    <img src="" alt="User" class="avatar" id="user-avatar">
+                    <div class="user-info">
+                        <span class="user-name" id="user-name">Loading...</span>
+                        <span class="user-role" id="user-role">Primary User</span>
+                    </div>
+                    <i data-lucide="pencil" style="width: 14px; height: 14px; color: var(--text-muted); opacity: 0.5;"></i>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-bar">
+                <div class="header-left">
+                    <h1 id="view-title" class="view-title">Daily Briefing</h1>
+                    <p id="view-subtitle" class="view-subtitle">Good morning. Here is the synthesized overview of your day.</p>
+                </div>
+                <div class="header-right">
+                    <div class="search-bar" id="search-container">
+                        <i data-lucide="search"></i>
+                        <input type="text" id="search-input" placeholder="Ask your Chief of Staff..." autocomplete="off">
+                        <div class="search-shortcut">⌘K</div>
+                        
+                        <div class="search-dropdown" id="search-dropdown" style="display: none;">
+                            <div class="search-results" id="search-results">
+                                <!-- Results injected via JS -->
+                            </div>
+                        </div>
+                    </div>
+                    <div class="notif-wrapper" id="notif-wrapper">
+                        <button class="icon-btn" id="notif-bell-btn" onclick="toggleNotifications()">
+                            <i data-lucide="bell"></i>
+                            <span class="notification-dot" id="notif-dot"></span>
+                        </button>
+                        <div class="notif-panel" id="notif-panel" style="display: none;">
+                            <div class="notif-header">
+                                <span class="notif-title">Notifications</span>
+                                <button class="notif-mark-all" onclick="markAllNotificationsRead()">Mark all read</button>
+                            </div>
+                            <div class="notif-tabs">
+                                <button class="notif-tab active" data-filter="all" onclick="filterNotifications('all', this)">All</button>
+                                <button class="notif-tab" data-filter="bills" onclick="filterNotifications('bills', this)">Bills</button>
+                                <button class="notif-tab" data-filter="email" onclick="filterNotifications('email', this)">Email</button>
+                                <button class="notif-tab" data-filter="system" onclick="filterNotifications('system', this)">System</button>
+                            </div>
+                            <div class="notif-list" id="notif-list">
+                                <!-- Injected via JS -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <div class="views-container" id="views-container">
+                <!-- Views injected via JS -->
+            </div>
+        </main>
+    </div>
+
+    <!-- Notification Toast -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- Payment Modal -->
+    <div class="modal-overlay" id="payment-modal" style="display: none;">
+        <div class="modal-content" style="max-width: 440px;">
+            <div class="modal-header">
+                <h2>Process Payment</h2>
+                <button class="icon-btn" onclick="document.getElementById('payment-modal').style.display='none'">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p style="color: var(--text-secondary); margin-bottom: 20px; font-size: 14px;">Total amount: <strong id="payment-total-amount" style="color: var(--text-primary);">$0.00</strong></p>
+                
+                <!-- Payment Method Tabs -->
+                <div class="payment-tabs" style="display: flex; gap: 8px; margin-bottom: 20px;">
+                    <button class="payment-tab active" id="tab-wallet" onclick="switchPaymentTab('wallet')" type="button"
+                        style="flex: 1; padding: 10px; border-radius: 8px; border: 1px solid var(--border-color); background: rgba(139,92,246,0.15); color: var(--text-primary); cursor: pointer; font-size: 13px; font-weight: 500; display: flex; align-items: center; justify-content: center; gap: 6px; transition: all 0.15s ease;">
+                        <i data-lucide="wallet" style="width: 16px; height: 16px;"></i> Pay from Wallet
+                    </button>
+                    <button class="payment-tab" id="tab-card" onclick="switchPaymentTab('card')" type="button"
+                        style="flex: 1; padding: 10px; border-radius: 8px; border: 1px solid var(--border-color); background: var(--surface-200); color: var(--text-secondary); cursor: pointer; font-size: 13px; font-weight: 500; display: flex; align-items: center; justify-content: center; gap: 6px; transition: all 0.15s ease;">
+                        <i data-lucide="credit-card" style="width: 16px; height: 16px;"></i> Pay with Card
+                    </button>
+                </div>
+
+                <!-- Wallet Payment Panel -->
+                <div id="payment-panel-wallet" style="margin-bottom: 20px;">
+                    <div style="background: var(--surface-200); border-radius: 8px; padding: 16px; text-align: center;">
+                        <div style="font-size: 12px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px;">Wallet Balance</div>
+                        <div id="modal-wallet-balance" style="font-size: 28px; font-weight: 700; font-family: 'Outfit', sans-serif; color: var(--accent-primary);">$0.00</div>
+                        <div id="wallet-insufficient" style="display: none; color: var(--danger); font-size: 12px; margin-top: 8px;">
+                            <i data-lucide="alert-triangle" style="width: 12px; height: 12px; vertical-align: middle;"></i> Insufficient wallet balance
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card Payment Panel (hidden by default) -->
+                <div id="payment-panel-card" style="display: none; margin-bottom: 20px;">
+                    <div class="input-group" style="margin-bottom: 16px;">
+                        <label>Card Number</label>
+                        <input type="text" id="card-number-input" placeholder="0000 0000 0000 0000" class="auth-input" maxlength="19" autocomplete="cc-number">
+                    </div>
+                    <div style="display: flex; gap: 16px;">
+                        <div class="input-group" style="flex: 1;">
+                            <label>Expiry Date</label>
+                            <input type="text" id="card-expiry-input" placeholder="MM/YY" class="auth-input" maxlength="5" autocomplete="cc-exp">
+                        </div>
+                        <div class="input-group" style="flex: 1;">
+                            <label>CVC</label>
+                            <input type="text" id="card-cvc-input" placeholder="123" class="auth-input" maxlength="4" autocomplete="cc-csc">
+                        </div>
+                    </div>
+                </div>
+
+                <button type="button" class="btn btn-primary" style="width: 100%; padding: 12px; justify-content: center;" id="submit-payment-btn" onclick="handlePaymentSubmit(event)">
+                    <i data-lucide="lock" style="width: 16px; height: 16px;"></i> Pay Now
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Document Viewer Modal -->
+    <div class="modal-overlay" id="document-viewer-modal" style="display: none;">
+        <div class="modal-content" style="max-width: 800px; height: 80vh; display: flex; flex-direction: column;">
+            <div class="modal-header">
+                <h2 id="viewer-doc-title">Document Name</h2>
+                <button class="icon-btn" onclick="document.getElementById('document-viewer-modal').style.display='none'">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+            <div class="modal-body" id="viewer-body-content" style="flex: 1; display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,0.2); border-radius: 8px; margin-top: 16px; overflow: hidden;">
+                <!-- Content injected via JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Receipt Modal -->
+    <div class="modal-overlay" id="receipt-modal" style="display: none;">
+        <div class="modal-content" style="max-width: 420px;">
+            <div class="modal-header">
+                <h2>Payment Receipt</h2>
+                <button class="icon-btn" onclick="document.getElementById('receipt-modal').style.display='none'">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div id="receipt-content" class="receipt-body">
+                    <!-- Injected via JS -->
+                </div>
+                <div style="display: flex; gap: 8px; margin-top: 20px;">
+                    <button class="btn btn-primary" style="flex: 1; justify-content: center; padding: 10px;" onclick="printReceipt()">
+                        <i data-lucide="printer" style="width: 16px; height: 16px;"></i> Print Receipt
+                    </button>
+                    <button class="btn btn-secondary" style="flex: 1; justify-content: center; padding: 10px;" onclick="document.getElementById('receipt-modal').style.display='none'">
+                        <i data-lucide="x" style="width: 16px; height: 16px;"></i> Close
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PIN Verification Modal -->
+    <div class="modal-overlay" id="pin-modal" style="display: none;">
+        <div class="modal-content" style="max-width: 340px;">
+            <div class="modal-header">
+                <h2><i data-lucide="lock" style="width: 18px; height: 18px;"></i> Enter PIN</h2>
+                <button class="icon-btn" onclick="closePinModal()">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+            <div class="modal-body" style="text-align: center;">
+                <p style="font-size: 13px; color: var(--text-secondary); margin-bottom: 16px;">Enter your 4-digit payment PIN to approve</p>
+                <div class="pin-inputs" id="pin-inputs">
+                    <input type="password" maxlength="1" class="pin-digit" data-index="0" inputmode="numeric" pattern="[0-9]" autocomplete="off">
+                    <input type="password" maxlength="1" class="pin-digit" data-index="1" inputmode="numeric" pattern="[0-9]" autocomplete="off">
+                    <input type="password" maxlength="1" class="pin-digit" data-index="2" inputmode="numeric" pattern="[0-9]" autocomplete="off">
+                    <input type="password" maxlength="1" class="pin-digit" data-index="3" inputmode="numeric" pattern="[0-9]" autocomplete="off">
+                </div>
+                <p id="pin-error" style="color: var(--danger); font-size: 11px; margin-top: 8px; min-height: 16px;"></p>
+                <div style="display: flex; gap: 10px; margin-top: 12px;">
+                    <button class="btn btn-secondary" style="flex: 1;" onclick="closePinModal()">Cancel</button>
+                    <button class="btn btn-primary" style="flex: 1;" onclick="submitPinVerification()">
+                        <i data-lucide="unlock" style="width: 14px; height: 14px;"></i> Confirm
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Profile Edit Modal -->
+    <div class="modal-overlay" id="profile-modal" style="display: none;">
+        <div class="modal-content" style="max-width: 500px;">
+            <div class="modal-header">
+                <h2><i data-lucide="user-cog" style="width: 20px; height: 20px;"></i> Edit Profile</h2>
+                <button class="icon-btn" onclick="document.getElementById('profile-modal').style.display='none'">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <!-- Avatar Preview with Upload -->
+                <div style="text-align: center; margin-bottom: 20px;">
+                    <div class="avatar-upload-wrapper" onclick="document.getElementById('avatar-file-input').click()" title="Click to change photo">
+                        <img id="profile-avatar-preview" src="" alt="Avatar" class="avatar-upload-img">
+                        <div class="avatar-upload-overlay">
+                            <i data-lucide="camera" style="width: 20px; height: 20px;"></i>
+                            <span style="font-size: 10px; font-weight: 600;">Change</span>
+                        </div>
+                    </div>
+                    <input type="file" id="avatar-file-input" accept="image/*" style="display: none;" onchange="uploadAvatar(this)">
+                </div>
+
+                <div class="profile-form" style="display: flex; flex-direction: column; gap: 14px;">
+                    <!-- Row: Name + Role -->
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+                        <div class="form-group">
+                            <label style="font-size: 11px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; display: block;">Full Name</label>
+                            <input type="text" id="profile-name" placeholder="Your name" class="profile-input">
+                        </div>
+                        <div class="form-group">
+                            <label style="font-size: 11px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; display: block;">Role</label>
+                            <input type="text" id="profile-role" placeholder="e.g. Primary User" class="profile-input">
+                        </div>
+                    </div>
+
+                    <!-- Row: Email + Phone -->
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+                        <div class="form-group">
+                            <label style="font-size: 11px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; display: block;"><i data-lucide="mail" style="width: 11px; height: 11px; display: inline;"></i> Email</label>
+                            <input type="email" id="profile-email" placeholder="you@example.com" class="profile-input">
+                        </div>
+                        <div class="form-group">
+                            <label style="font-size: 11px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; display: block;"><i data-lucide="phone" style="width: 11px; height: 11px; display: inline;"></i> Phone</label>
+                            <input type="tel" id="profile-phone" placeholder="+1 (555) 000-0000" class="profile-input">
+                        </div>
+                    </div>
+
+                    <!-- Row: Location + Birthday -->
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+                        <div class="form-group">
+                            <label style="font-size: 11px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; display: block;"><i data-lucide="map-pin" style="width: 11px; height: 11px; display: inline;"></i> Location</label>
+                            <input type="text" id="profile-location" placeholder="City, Country" class="profile-input">
+                        </div>
+                        <div class="form-group">
+                            <label style="font-size: 11px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; display: block;"><i data-lucide="cake" style="width: 11px; height: 11px; display: inline;"></i> Birthday</label>
+                            <input type="date" id="profile-birthday" class="profile-input">
+                        </div>
+                    </div>
+
+                    <!-- Bio -->
+                    <div class="form-group">
+                        <label style="font-size: 11px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; display: block;">Bio</label>
+                        <textarea id="profile-bio" placeholder="Tell us about yourself..." rows="2" class="profile-input" style="resize: vertical;"></textarea>
+                    </div>
+
+                    <!-- Avatar Upload -->
+                    <div class="form-group">
+                        <label style="font-size: 11px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; display: block;">Profile Picture</label>
+                        <div style="display: flex; gap: 8px; align-items: center;">
+                            <button class="btn btn-secondary" type="button" onclick="document.getElementById('avatar-file-input').click()" style="font-size: 12px; padding: 6px 12px;">
+                                <i data-lucide="upload" style="width: 13px; height: 13px;"></i> Upload Photo
+                            </button>
+                            <span id="avatar-file-name" style="font-size: 11px; color: var(--text-muted);">or paste URL below</span>
+                        </div>
+                        <input type="url" id="profile-avatar-url" placeholder="https://..." class="profile-input" style="margin-top: 8px; font-size: 12px;" oninput="document.getElementById('profile-avatar-preview').src = this.value">
+                    </div>
+                </div>
+
+                <!-- Actions -->
+                <div style="display: flex; gap: 10px; margin-top: 20px;">
+                    <button class="btn btn-secondary" style="flex: 1;" onclick="document.getElementById('profile-modal').style.display='none'">Cancel</button>
+                    <button class="btn btn-primary" style="flex: 1;" onclick="saveProfile()">
+                        <i data-lucide="save" style="width: 14px; height: 14px;"></i> Save Changes
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Calendar Notes Modal -->
+    <div class="modal-overlay" id="notes-modal" style="display: none;">
+        <div class="modal-content" style="max-width: 440px;">
+            <div class="modal-header">
+                <h2 id="notes-modal-title">Notes</h2>
+                <button class="icon-btn" onclick="document.getElementById('notes-modal').style.display='none'">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <!-- Existing Notes List -->
+                <div id="notes-list" style="margin-bottom: 16px; max-height: 250px; overflow-y: auto;">
+                    <!-- Injected via JS -->
+                </div>
+
+                <!-- Add New Note -->
+                <div style="border-top: 1px solid var(--border-color); padding-top: 16px;">
+                    <div style="display: flex; gap: 8px; margin-bottom: 10px;">
+                        <select id="note-type-select" style="background: var(--surface-200); color: var(--text-primary); border: 1px solid var(--border-color); border-radius: 6px; padding: 6px 10px; font-size: 12px; cursor: pointer; outline: none;">
+                            <option value="reminder">📌 Reminder</option>
+                            <option value="appointment">📅 Appointment</option>
+                            <option value="task">✅ Task</option>
+                        </select>
+                        <input type="time" id="note-time-input" 
+                            style="background: var(--surface-200); color: var(--text-primary); border: 1px solid var(--border-color); border-radius: 6px; padding: 6px 10px; font-size: 12px; outline: none; cursor: pointer;">
+                    </div>
+                    <div style="display: flex; gap: 8px;">
+                        <input type="text" id="note-text-input" placeholder="Write a note..." 
+                            style="flex: 1; padding: 8px 12px; background: var(--surface-200); border: 1px solid var(--border-color); border-radius: 6px; color: var(--text-primary); font-size: 13px; outline: none;"
+                            onkeydown="if(event.key==='Enter') saveCalendarNote()">
+                        <button class="btn btn-primary" onclick="saveCalendarNote()" style="padding: 8px 14px; font-size: 13px;">
+                            <i data-lucide="plus" style="width: 14px; height: 14px;"></i> Add
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hidden File Input for Document Upload -->
+    <input type="file" id="document-upload" multiple style="display: none;">
+
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <script src="gmailService.js"></script>
+    <script src="intelligenceEngine.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
